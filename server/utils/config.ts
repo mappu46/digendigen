@@ -385,14 +385,16 @@ function seedFiles(): void {
 }
 
 let loaded = false
-const mtimes: Partial<Record<StoreFile, number>> = {}
+const stamps: Partial<Record<StoreFile, string>> = {}
 
-/** Modification time of a data file, or 0 when it does not exist. */
-function mtimeOf(name: StoreFile): number {
+/** Modification time and size of a data file, or blank when it does not exist. */
+function stampOf(name: StoreFile): string {
   try {
-    return statSync(filePath(name)).mtimeMs
+    const { mtimeMs, size } = statSync(filePath(name))
+    // Two writes within one clock tick share a time, so the size counts too.
+    return `${mtimeMs}:${size}`
   } catch {
-    return 0
+    return ''
   }
 }
 
@@ -404,14 +406,14 @@ function mtimeOf(name: StoreFile): number {
  */
 function anyFileChanged(): boolean {
   for (const name of Object.values(FILES)) {
-    if (mtimeOf(name) !== (mtimes[name] ?? 0)) return true
+    if (stampOf(name) !== (stamps[name] ?? '')) return true
   }
   return false
 }
 
-function recordMtimes(): void {
+function recordStamps(): void {
   for (const name of Object.values(FILES)) {
-    mtimes[name] = mtimeOf(name)
+    stamps[name] = stampOf(name)
   }
 }
 
@@ -450,7 +452,7 @@ export function loadFromDisk(cwd = process.cwd()): void {
     persistSettings()
   }
 
-  recordMtimes()
+  recordStamps()
 }
 
 // ---------------------------------------------------------------------------

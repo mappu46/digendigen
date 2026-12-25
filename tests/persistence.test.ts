@@ -4,7 +4,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { spawn, type ChildProcess } from 'node:child_process'
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -250,6 +250,24 @@ describe('data store persistence', () => {
 
     const restored = await api('/api/state', undefined, 'GET')
     expect(restored.models).toHaveLength(original.length)
+  })
+
+  it('notices an edit that lands on the same timestamp', async () => {
+    const path = join(dataDir, 'models.json')
+    const original = (await api('/api/state', undefined, 'GET')).models as ModelEntry[]
+    const added = { id: 'same-tick', label: 'Same Tick', hint: 'from disk' }
+    // Two writes within one clock tick get the same modification time.
+    const when = new Date()
+
+    await writeFile(path, JSON.stringify([...original, added]), 'utf8')
+    await utimes(path, when, when)
+    await api('/api/state', undefined, 'GET')
+
+    await writeFile(path, JSON.stringify(original), 'utf8')
+    await utimes(path, when, when)
+    const state = await api('/api/state', undefined, 'GET')
+
+    expect(state.models).toHaveLength(original.length)
   })
 
   it('reselects a valid model when the selected one is removed on disk', async () => {
