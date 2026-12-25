@@ -1,0 +1,58 @@
+name: Release
+
+# Publishes a release when the version in package.json is new.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "::notice::v$version is already released. Change the version in package.json to publish an update."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.version.outputs.new == 'true'
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Build and test
+        if: steps.version.outputs.new == 'true'
+        run: |
+          npm ci
+          npm run release
+          npm test
+
+      - name: Publish
+        if: steps.version.outputs.new == 'true'
+        run: |
+          version=${{ steps.version.outputs.version }}
+          cd release
+          7z a -tzip -mcu=on "Digen-Render-$version.zip" "Digen-Render-$version" > /dev/null
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --generate-notes \
+            "Digen-Render-$version.zip" "digen-render-$version.json.gz" update.json

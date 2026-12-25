@@ -1,0 +1,20 @@
+node_modules/
+.nuxt/
+.output/
+dist/
+output/
+.data/
+data/
+*.log
+.DS_Store
+
+# Credentials, never commit these.
+.env
+data/auth.json
+
+# Local builds and the packaged app.
+/release/
+Ready to Use/
+
+# Holds a folder path on this computer.
+auto-start.bat

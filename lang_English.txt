@@ -1,0 +1,677 @@
+// ============================================================================
+// Digen Render — English UI strings
+// ============================================================================
+// Format: every entry is `id = value`. The `//` line above an entry explains
+// what the text is for and (when it matters) where it appears in the UI.
+// Add a `lang_日本語.txt` (or any other `lang_*.txt`) next to this file and a
+// matching language button appears in the header automatically.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// App shell
+// ----------------------------------------------------------------------------
+
+// Page title in the header, next to the D logo.
+app.title = Digen Render
+
+// Subtitle under the page title.
+app.subtitle = Batch img2img studio
+
+// ----------------------------------------------------------------------------
+// Header status pills
+// ----------------------------------------------------------------------------
+
+// Auth readiness pill, shown when a Digen token is saved.
+header.authReady = Ready
+
+// Auth readiness pill detail (tooltip).
+header.authReadyDetail = Digen token loaded from data/auth.json
+
+// Auth readiness pill, shown when no token is saved.
+header.authNotReady = Not ready
+
+// Auth readiness pill detail when not ready (tooltip).
+header.authNotReadyDetail = Add a Digen token to unlock rendering
+
+// "slots" pill label in the header.
+header.slotsLabel = slots
+
+// Slots pill tooltip.
+header.slotsTitle = Renders running now, against your account limit
+
+// Queue pill, shown when renders are active.
+header.queueRunning = Rendering
+
+// Queue pill, shown when idle.
+header.queueIdle = Idle
+
+// Header queue pill tooltip.
+header.queueTitle = Reading data/*.json
+
+// Header queue pill "syncing" fallback.
+header.queueSyncing = syncing
+
+// Header queue pill "synced X seconds ago" fallback.
+header.justNow = just now
+
+// ----------------------------------------------------------------------------
+// Language button
+// ----------------------------------------------------------------------------
+
+// Label for the language picker shown next to the page title.
+lang.buttonLabel = Language
+
+// Language picker tooltip.
+lang.buttonTitle = Switch interface language
+
+// Shown briefly if the language file could not be loaded.
+lang.loadError = Could not load language file
+
+// ----------------------------------------------------------------------------
+// Shared controls
+// ----------------------------------------------------------------------------
+
+// ReloadButton: default label, used when a panel does not override it.
+shared.reload = Reload
+
+// ReloadButton: label while the re-read is in flight.
+shared.reloadBusy = Reading...
+
+// ReloadButton: tooltip.
+shared.reloadTitle = Re-read from data/*.json
+
+// Shared Cancel button (render / dialog).
+shared.cancel = Cancel
+
+// Credit popup: Loading... state.
+shared.loading = Loading...
+
+// Shared Close button (modal).
+shared.close = Close
+
+// Shared Test button for upload providers.
+shared.test = Test
+
+// Shared Testing... button state.
+shared.testing = Testing...
+
+// Shared Refresh button (credit popup).
+shared.refresh = Refresh
+
+// Shared Refreshing... button state.
+shared.refreshing = Refreshing...
+
+// Shared Open original link (lightbox).
+shared.openOriginal = Open original
+
+// Shared Close button (lightbox).
+shared.closeLightbox = Close
+
+// Shared lightbox tooltip: previous image.
+shared.lightboxPrev = Previous image
+
+// Shared lightbox tooltip: next image.
+shared.lightboxNext = Next image
+
+// Shared lightbox tooltip: open one thumbnail fullscreen.
+shared.lightboxOpen = Fullscreen
+
+// ----------------------------------------------------------------------------
+// Top-level error banner
+// ----------------------------------------------------------------------------
+
+// Shown at the top of the page when /api/state fails.
+page.loadErrorTitle = Cannot read server state
+
+// Shown at the top of the credentials panel when state load fails.
+credentials.loadError = Could not read server state
+
+// Retry button on the error banner.
+page.loadErrorRetry = Retry
+
+// Retry button on the error banner while retrying.
+page.loadErrorRetrying = Retrying...
+
+// ----------------------------------------------------------------------------
+// Credentials panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+credentials.title = Credentials
+
+// Credentials Reload button label.
+credentials.reload = Reload
+
+// Tokens summary button label.
+credentials.tokensLabel = Tokens
+
+// Tokens summary button tooltip.
+credentials.tokensTitle = Click for subscription details
+
+// Token details popup heading.
+credentials.detailsTitle = Token details
+
+// Credit row labels in the details popup.
+credentials.creditFree = Free
+credentials.creditPremium = Premium
+credentials.creditExpired = Expired
+credentials.creditPackage = Package type
+credentials.creditStatus = Subscription status
+credentials.creditPeriod = Period
+credentials.creditMember = Member
+
+// Yes/No shown for the "Member" row.
+credentials.creditYes = Yes
+credentials.creditNo = No
+
+// Credit popup footer: last-updated timestamp.
+credentials.creditUpdated = Updated
+
+// Credit popup error fallback.
+credentials.creditError = Could not read credit info
+
+// Daily check-in bonus button.
+credentials.rewardTitle = Daily check-in bonus
+credentials.rewardClaim = Claim bonus
+credentials.rewardClaiming = Claiming...
+credentials.rewardClaimable = Bonus available — claim now
+credentials.rewardCooldown = Next bonus in {time}
+credentials.rewardLastClaim = Last claim
+credentials.rewardNeverClaimed = Never
+credentials.rewardError = Could not read check-in status
+
+// Login box, not-logged-in state.
+credentials.notLoggedIn = Not logged in
+
+// Login box, logged-in state. {user} is replaced with the Digen user id.
+credentials.loggedInAs = Logged in as user {user}
+
+// Primary login button, not-logged-in state.
+credentials.loginWithDigen = Login with Digen
+
+// Primary button, logged-in state: clicking logs the user out.
+credentials.logout = Logout
+
+// Logout confirmation flash after the token is cleared.
+credentials.loggedOut = Logged out
+
+// Bookmarklet step 1 heading.
+credentials.step1 = Drag this button to your bookmarks bar (do it once):
+
+// Bookmarklet itself (the text inside the draggable pill).
+credentials.bookmarklet = Login with Digen ★
+
+// Bookmarklet tooltip.
+credentials.bookmarkletTitle = Drag me to your bookmarks bar
+
+// Bookmarklet step 2 instructions.
+credentials.step2 = Open digen.ai in Edge (stay logged in), click the bookmark. This page updates within a few seconds — no paste needed.
+
+// Shown while waiting for the bookmarklet to deliver a token.
+credentials.awaitingLogin = Waiting for the bookmarklet... (open digen.ai and click the bookmark)
+
+// Cancel link inside the awaiting-login hint.
+credentials.awaitingCancel = Cancel
+
+// Flash shown after a successful login. {user} is the Digen user id.
+credentials.loginOk = Logged in as user {user}
+
+// ----------------------------------------------------------------------------
+// Upload hosting panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+uploader.title = Upload hosting
+
+// Panel description.
+uploader.description = Renders upload source images through the host chosen here. Test pings the host without uploading anything.
+
+// Per-provider "max upload size" suffix.
+uploader.sizeMax = max
+
+// Digen provider disabled hint.
+uploader.digenDisabled = Digen (built-in) is disabled: log in with Digen first.
+
+// Shown when the selected provider is configured but its host is down.
+uploader.hostDown = Host is not responding.
+
+// Reuse link lifetime label (minutes).
+uploader.reuseLabel = Reuse link lifetime (minutes, 0 = forever)
+
+// Reuse link lifetime description.
+uploader.reuseHint = status.json records when each image was uploaded. A link older than this is re-uploaded on the next render and the fresh URL replaces it.
+
+// ----------------------------------------------------------------------------
+// Prompt panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+prompt.title = Prompt
+
+// Prompt Reload button label; {count} is the number of saved prompts.
+prompt.reloadWithCount = Reload ({count})
+
+// Shown when prompt.json has no entries.
+prompt.empty = prompt.json has no entries. Add one below, or edit data/prompt.json and press Reload.
+
+// Dropdown option meaning "no saved prompt; type a fresh one".
+prompt.manual = Manual (type your own)
+
+// Placeholder for the prompt title box (new prompt).
+prompt.namePlaceholder = Save as (optional name)
+
+// Placeholder for the prompt title box while editing.
+prompt.renamePlaceholder = Rename (optional)
+
+// Placeholder for the prompt body box.
+prompt.textPlaceholder = Describe the look you want...
+
+// Placeholder for the prompt body box when a saved prompt is locked in.
+prompt.lockedPlaceholder = Using a saved prompt. Switch to Manual or press edit to type.
+
+// Shown when editing a prompt other than the currently selected one.
+prompt.editingAnother = Editing another prompt. Save it, or Cancel to go back to the selected one.
+
+// Flash when saving with empty prompt text.
+prompt.emptyError = Prompt text cannot be empty
+
+// "Collection (N)" heading; {count} is the number of saved prompts.
+prompt.collectionWithCount = Collection ({count})
+
+// Primary save button (new prompt).
+prompt.save = Save
+
+// Primary save button while editing an existing prompt.
+prompt.saveEdit = Save edit
+
+// Primary save button while the request is in flight.
+prompt.saving = Saving...
+
+// Per-row edit action, shown on hover.
+prompt.edit = edit
+
+// Per-row cancel action, shown while editing that row.
+prompt.cancelEdit = cancel
+
+// Per-row delete action, shown on hover.
+prompt.delete = del
+
+// ----------------------------------------------------------------------------
+// Prompt panel
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// Model panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+model.title = Model
+
+// Model Reload button label; {count} becomes the number of models.
+model.reload = Reload ({count})
+
+// Shown when the periodic Digen model sync fails.
+model.syncFailed = Model sync failed, showing saved list
+
+// Shown when no models are loaded.
+model.empty = No models loaded. Check data/models.json, then press Reload.
+
+// "Add a model" collapsible heading.
+model.addHeading = Add a model
+
+// Model id input placeholder.
+model.idPlaceholder = model id, e.g. flux2-klein
+
+// Model label input placeholder.
+model.labelPlaceholder = label (optional)
+
+// Model hint input placeholder.
+model.hintPlaceholder = hint (optional)
+
+// Save-model button.
+model.save = Save to models.json
+
+// Output size heading.
+model.sizeTitle = Output size
+
+// Ratio heading.
+model.ratioTitle = Ratio
+
+// "web decides" fallback shown for the auto ratio.
+model.ratioAuto = web decides
+
+// Size tier "1K" hint.
+model.size1kHint = 1,048,576 pixels total
+
+// Size tier "2K" hint.
+model.size2kHint = 4,194,304 pixels total
+
+// Size tier "Source" hint.
+model.sizeSourceHint = keep the source's pixel count
+
+// Ratio "Auto" label.
+model.ratioAutoLabel = Auto
+
+// Ratio "Auto" side description.
+model.ratioAutoSide = web decides from the source
+
+// Explanation paragraph below the size/ratio pickers.
+model.sizeRatioNote = Models live in data/models.json. 1K and 2K are total pixel budgets (1K = 1024x1024 = 1,048,576 px), spread over the ratio you pick, and they always fill that budget — a small source is scaled up rather than left short. Auto follows each source's own ratio, as Digen's web does; any other ratio applies to every image in the batch. Both sides snap to multiples of 8.
+
+// "Advanced API fields" collapsible heading.
+model.advancedHeading = Advanced API fields
+
+// Advanced field labels.
+model.strengthLabel = strength
+model.loraLabel = lora_id
+model.loraPlaceholder = empty
+model.pollLabel = poll interval (ms)
+model.timeoutLabel = timeout (s)
+
+// Flash shown after a model is saved. {id} is the model id.
+model.saved = Model "{id}" saved
+
+// ----------------------------------------------------------------------------
+// Output folder panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+output.title = Output folder
+
+// Output folder input placeholder.
+output.placeholder = D:\path\to\output
+
+// Output folder description.
+output.description = Finished renders land here automatically, named name_model_001.jpg.
+
+// Upscale folder label and placeholder.
+output.upscaleTitle = Upscale folder
+output.upscalePlaceholder = Leave blank to use the output folder + /upscaled
+
+// Upscale folder description.
+output.upscaleDescription = Upscaled source copies are kept here, separate from finished renders. Blank uses <output folder>/upscaled. These files are never deleted automatically.
+
+// "Save current folder to list" button.
+output.saveCurrent = Save current folder to list
+
+// "Saved destinations" heading.
+output.savedHeading = Saved destinations
+
+// Remove-from-list button tooltip.
+output.removeTitle = Remove from list
+
+// Flash after saving a destination.
+output.saved = Output folder saved to list
+
+// Generic network failure fallback in the output panel.
+output.requestFailed = Request failed
+
+// Credit usage history section (below saved destinations).
+output.creditHistoryTitle = Credit usage
+output.creditHistoryReload = Reload credit usage
+output.creditHistoryNoToken = Log in with Digen to see credit usage
+output.creditHistoryEmpty = No credit usage recorded
+
+// ----------------------------------------------------------------------------
+// Sources panel (single / batch / folder modes)
+// ----------------------------------------------------------------------------
+
+// Mode button: single image.
+sources.modeSingle = Single
+sources.modeSingleHint = one image
+
+// Mode button: batch of images.
+sources.modeMulti = Batch images
+sources.modeMultiHint = pick files
+
+// Mode button: batch folder.
+sources.modeFolder = Batch folder
+sources.modeFolderHint = mount a folder
+
+// "N selected" counter label.
+sources.selected = selected
+
+// Text-to-image toggle label.
+sources.textToImage = Text to image
+
+// Text-to-image toggle tooltip.
+sources.textToImageTitle = Render from the prompt alone, without any source image
+
+// Upscale factor radio: label, "normal" option, and tooltip.
+sources.upscaleLabel = Upscale
+sources.upscaleNormal = Normal
+sources.upscaleTitle = Upscale the source with Digen before rendering (2x or 4x). Disabled for text-to-image.
+
+// Batch size label next to the number input.
+sources.batchLabel = Batch
+
+// Batch size tooltip.
+sources.batchTitle = How many images Digen generates per submit (per image when rendering from images)
+
+// Cancel render button.
+sources.cancelRender = Cancel
+
+// Primary render button (text-to-image mode: no count).
+sources.render = Render
+
+// Primary render button, img2img mode. {count} becomes the selected image count.
+sources.renderWithCount = Render {count}
+
+// Block reason: no Digen token.
+sources.blockNoToken = Add your Digen token to unlock rendering
+
+// Block reason: prompt is empty.
+sources.blockNoPrompt = Choose a saved prompt or type one manually
+
+// Block reason: single mode, no image selected.
+sources.blockNoImage = Pick one image to render
+
+// Block reason: batch mode, nothing selected.
+sources.blockNoSelection = Select at least one image
+
+// Single mode dropzone text.
+sources.dropSingle = Click or drop one image
+
+// Multi mode dropzone text.
+sources.dropMulti = Click or drop images
+
+// Dropzone supported formats line.
+sources.dropFormats = jpg, png, webp, gif, bmp, tiff
+
+// Folder path input placeholder.
+sources.folderPlaceholder = Paste a folder path, then press Mount
+
+// Folder "Mount" button (idle).
+sources.mount = Mount
+
+// Folder "Mount" button (while scanning).
+sources.mounting = Mounting...
+
+// Folder "Select folder..." button (idle).
+sources.selectFolder = Select folder...
+
+// Folder "Select folder..." button (while the dialog is open).
+sources.selectingFolder = Waiting...
+
+// Folder "Browse tree" button.
+sources.browseTree = Browse tree
+
+// Flash after the native folder picker closes without a pick.
+sources.pickerCancelled = Folder picker closed without choosing
+
+// Flash when the native folder picker fails to open.
+sources.pickerFailed = Could not open the folder picker
+
+// Flash when the pasted path is empty.
+sources.pasteEmpty = Paste a folder path or use Select folder
+
+// Folder mounted summary: {count} images in {ms}ms.
+sources.mounted = Mounted
+sources.mountedImagesIn = images in
+
+// "status.json" ledger heading.
+sources.statusFile = status.json
+
+// status.json ledger: written / could not write.
+sources.statusWritten = written
+sources.statusNotWritten = could not write
+
+// status.json ledger: "of" between uploaded and total counts.
+sources.statusOf = of
+
+// status.json ledger: uploaded label.
+sources.statusUploaded = uploaded
+
+// Thumbnail grid: select all / select none / invert.
+sources.selectAll = select all
+sources.selectNone = select none
+sources.invert = invert
+
+// Thumbnail grid: render-size label prefix.
+sources.renderSize = render
+
+// Thumbnail grid: remove-image action tooltip (batch mode).
+sources.removeImage = Remove from batch
+
+// Thumbnail grid: no images line.
+sources.emptyPicked = No images picked yet
+sources.emptyFolder = No images in this folder
+
+// Thumbnail grid: scan feedback text.
+sources.scanning = Scanning folder and reading image headers...
+
+// Browse-tree modal: title.
+sources.browseTitle = Mount a folder
+
+// Browse-tree modal: "up one level" row.
+sources.browseUp = .. up one level
+
+// Browse-tree modal: no subfolders.
+sources.browseEmpty = No subfolders here.
+
+// Browse-tree modal: confirm button.
+sources.browseConfirm = Scan this folder
+
+// Browse-tree modal: cancel button.
+sources.browseCancel = close
+
+// Per-thumbnail batch-size tooltip. {name} is the file name.
+sources.batchSizeTitle = Batch size for {name} — images generated from this one image
+
+// Dropzone flash when a scanFolder call fails.
+sources.scanFailed = Could not read that folder
+
+// ----------------------------------------------------------------------------
+// Queue panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+queue.title = Queue
+
+// Queue filter labels.
+queue.filterAll = All
+queue.filterActive = Active
+queue.filterDone = Done
+queue.filterFailed = Failed
+queue.filterCancelled = Cancelled
+
+// Queue comparison checkbox: open finished images as a before/after slider.
+queue.comparison = Comparison
+queue.comparisonTitle = Clicking a finished image shows the original and the render as a draggable before/after slider
+
+// Queue Reload button label.
+queue.reload = Reload state
+
+// Queue counter labels.
+queue.done = done
+queue.active = active
+queue.failed = failed
+queue.pending = queued
+
+// "Cancel all" button.
+queue.cancelAll = Cancel all
+
+// "Retry N" button.
+queue.retry = Retry {count}
+
+// "Clear finished" button.
+queue.clearFinished = Clear finished
+
+// Empty-queue line, shown when there are jobs but none match this filter.
+queue.emptyFiltered = Nothing in this view
+
+// Empty-queue line, shown when nothing has been rendered yet.
+queue.empty = No renders yet
+
+// Empty-queue hint.
+queue.emptyHint = Pick images, set a prompt, then press Render.
+
+// ----------------------------------------------------------------------------
+// Job card
+// ----------------------------------------------------------------------------
+
+// Job status labels.
+job.statusPending = Queued
+job.statusUploading = Uploading
+job.statusUpscaling = Upscaling
+job.statusSubmitting = Submitting
+job.statusRendering = Rendering
+job.statusDownloading = Saving
+job.statusDone = Done
+job.statusFailed = Failed
+job.statusCancelled = Cancelled
+
+// Job card: "poll N" badge while rendering.
+job.poll = poll
+
+// Job card: note shown when the upscale step failed but the render continued.
+job.upscaleFailed = Upscale failed — rendered original
+job.upscaleFailedTitle = Digen's upscale job failed, so the original image was rendered instead
+
+// Job card: fullscreen button.
+job.fullscreen = [Fullscreen]
+
+// Job card: review-fullscreen tooltip. {name} is the image label.
+job.fullscreenTitle = Review this image fullscreen
+
+// Job card: "saved N images" line.
+job.savedImages = saved {count} images
+
+// Job card: cancel button.
+job.cancel = Cancel
+
+// Job card: cancel button tooltip.
+job.cancelTitle = Stop this render
+
+// Job card: retry button.
+job.retry = Retry
+
+// Job card: review thumbnail tooltip. {name} is the image label.
+job.thumbTitle = Fullscreen {name}
+
+// Before/after comparison labels.
+compare.before = Before
+compare.after = After
+compare.hint = Move the mouse left or right to compare
+
+// ----------------------------------------------------------------------------
+// App update
+// ----------------------------------------------------------------------------
+
+// Green header button, shown when a newer version is on GitHub.
+update.available = Update available · v{version}
+
+// Update button tooltip.
+update.title = Download the new version and restart the app
+
+// Full-screen message while the update runs.
+update.installing = Updating to v{version}...
+
+// Second line of that message.
+update.installingHint = The app restarts by itself. Keep the black window open; this page reloads when it is ready.
+
+// Shown when the update could not be installed.
+update.failed = The update did not work. The app is unchanged.
+
+// Shown when the app did not come back after an update.
+update.timeout = The app did not restart. Close the black window and start Digen Render again.

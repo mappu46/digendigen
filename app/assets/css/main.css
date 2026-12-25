@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #07080c;
+  --color-ink-900: #0b0d13;
+  --color-ink-850: #10131c;
+  --color-ink-800: #161a25;
+  --color-ink-700: #1e2331;
+  --color-ink-600: #2a3142;
+  --color-ink-500: #3d4557;
+  --color-ink-400: #6b7488;
+  --color-ink-300: #9aa3b8;
+  --color-ink-200: #c8cede;
+  --color-ink-100: #e8ebf2;
+
+  --color-brand-400: #7c8cff;
+  --color-brand-500: #5b6cff;
+  --color-brand-600: #4553e6;
+
+  --color-mint-400: #45e0b0;
+  --color-mint-500: #1fc490;
+
+  --color-amber-glow: #ffb648;
+  --color-rose-glow: #ff5d73;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-950 text-ink-100 font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-500/40;
+  }
+}
+
+@utility panel {
+  @apply rounded-xl border border-ink-700/80 bg-ink-900/70 backdrop-blur-sm;
+}
+
+@utility field {
+  @apply w-full rounded-lg border border-ink-700 bg-ink-850 px-3 py-2 text-sm text-ink-100
+    placeholder:text-ink-400 outline-none transition
+    focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
+    transition select-none disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand-500 text-white hover:bg-brand-400 active:bg-brand-600;
+}
+
+@utility btn-ghost {
+  @apply btn border border-ink-700 bg-ink-850 text-ink-200 hover:border-ink-600 hover:bg-ink-800;
+}
+
+@utility btn-danger {
+  @apply btn border border-rose-glow/30 bg-rose-glow/10 text-rose-glow hover:bg-rose-glow/20;
+}
+
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}

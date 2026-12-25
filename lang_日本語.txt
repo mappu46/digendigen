@@ -1,0 +1,676 @@
+// ============================================================================
+// Digen Render — English UI strings
+// ============================================================================
+// Format: every entry is `id = value`. The `//` line above an entry explains
+// what the text is for and (when it matters) where it appears in the UI.
+// Add a `lang_日本語.txt` (or any other `lang_*.txt`) next to this file and a
+// matching language button appears in the header automatically.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// App shell
+// ----------------------------------------------------------------------------
+
+// Page title in the header, next to the D logo.
+app.title = Digen Render
+
+// Subtitle under the page title.
+app.subtitle = バッチ img2img スタジオ
+
+// ----------------------------------------------------------------------------
+// Header status pills
+// ----------------------------------------------------------------------------
+
+// Auth readiness pill, shown when a Digen token is saved.
+header.authReady = 準備完了
+
+// Auth readiness pill detail (tooltip).
+header.authReadyDetail = data/auth.json から Digen トークンを読み込みました
+
+// Auth readiness pill, shown when no token is saved.
+header.authNotReady = 未準備
+
+// Auth readiness pill detail when not ready (tooltip).
+header.authNotReadyDetail = レンダリングを有効にするには Digen トークンを追加してください
+
+// "slots" pill label in the header.
+header.slotsLabel = スロット
+
+// Slots pill tooltip.
+header.slotsTitle = 現在実行中のレンダリング数(アカウントの上限に対して)
+
+// Queue pill, shown when renders are active.
+header.queueRunning = レンダリング中
+
+// Queue pill, shown when idle.
+header.queueIdle = 待機中
+
+// Header queue pill tooltip.
+header.queueTitle = data/*.json を読み込み中
+
+// Header queue pill "syncing" fallback.
+header.queueSyncing = 同期中
+
+// Header queue pill "synced X seconds ago" fallback.
+header.justNow = たった今
+
+// ----------------------------------------------------------------------------
+// Language button
+// ----------------------------------------------------------------------------
+
+// Label for the language picker shown next to the page title.
+lang.buttonLabel = 言語
+
+// Language picker tooltip.
+lang.buttonTitle = 表示言語を切り替える
+
+// Shown briefly if the language file could not be loaded.
+lang.loadError = 言語ファイルを読み込めませんでした
+
+// ----------------------------------------------------------------------------
+// Shared controls
+// ----------------------------------------------------------------------------
+
+// ReloadButton: default label, used when a panel does not override it.
+shared.reload = 再読み込み
+
+// ReloadButton: label while the re-read is in flight.
+shared.reloadBusy = 読み込み中...
+
+// ReloadButton: tooltip.
+shared.reloadTitle = data/*.json から再読み込み
+
+// Shared Cancel button (render / dialog).
+shared.cancel = キャンセル
+
+// Credit popup: Loading... state.
+shared.loading = 読み込み中...
+
+// Shared Close button (modal).
+shared.close = 閉じる
+
+// Shared Test button for upload providers.
+shared.test = テスト
+
+// Shared Testing... button state.
+shared.testing = テスト中...
+
+// Shared Refresh button (credit popup).
+shared.refresh = 更新
+
+// Shared Refreshing... button state.
+shared.refreshing = 更新中...
+
+// Shared Open original link (lightbox).
+shared.openOriginal = 元画像を開く
+
+// Shared Close button (lightbox).
+shared.closeLightbox = 閉じる
+
+// Shared lightbox tooltip: previous image.
+shared.lightboxPrev = 前の画像
+
+// Shared lightbox tooltip: next image.
+shared.lightboxNext = 次の画像
+
+// Shared lightbox tooltip: open one thumbnail fullscreen.
+shared.lightboxOpen = 全画面表示
+
+// ----------------------------------------------------------------------------
+// Top-level error banner
+// ----------------------------------------------------------------------------
+
+// Shown at the top of the page when /api/state fails.
+page.loadErrorTitle = サーバーの状態を読み込めません
+
+// Shown at the top of the credentials panel when state load fails.
+credentials.loadError = サーバーの状態を読み込めませんでした
+
+// Retry button on the error banner.
+page.loadErrorRetry = 再試行
+
+// Retry button on the error banner while retrying.
+page.loadErrorRetrying = 再試行中...
+
+// ----------------------------------------------------------------------------
+// Credentials panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+credentials.title = 認証情報
+
+// Credentials Reload button label.
+credentials.reload = 再読み込み
+
+// Tokens summary button label.
+credentials.tokensLabel = トークン
+
+// Tokens summary button tooltip.
+credentials.tokensTitle = クリックしてサブスクリプションの詳細を表示
+
+// Token details popup heading.
+credentials.detailsTitle = トークンの詳細
+
+// Credit row labels in the details popup.
+credentials.creditFree = 無料
+credentials.creditPremium = プレミアム
+credentials.creditExpired = 期限切れ
+credentials.creditPackage = プランの種類
+credentials.creditStatus = サブスクリプション状況
+credentials.creditPeriod = 期間
+credentials.creditMember = メンバー
+
+// Yes/No shown for the "Member" row.
+credentials.creditYes = はい
+credentials.creditNo = いいえ
+
+// Credit popup footer: last-updated timestamp.
+credentials.creditUpdated = 更新日時
+
+// Credit popup error fallback.
+credentials.creditError = クレジット情報を読み込めませんでした
+
+// Daily check-in bonus button.
+credentials.rewardTitle = 毎日チェックインボーナス
+credentials.rewardClaim = ボーナスを受け取る
+credentials.rewardClaiming = 受取中...
+credentials.rewardClaimable = ボーナス受取可能 — 今すぐ
+credentials.rewardCooldown = 次のボーナスまで {time}
+credentials.rewardLastClaim = 最終受取
+credentials.rewardNeverClaimed = 未受取
+credentials.rewardError = チェックイン状態を読み込めませんでした
+
+// Login box, not-logged-in state.
+credentials.notLoggedIn = ログインしていません
+
+// Login box, logged-in state. {user} is replaced with the Digen user id.
+credentials.loggedInAs = ユーザー {user} としてログイン中
+
+// Primary login button, not-logged-in state.
+credentials.loginWithDigen = Digen でログイン
+
+// Primary button, logged-in state: clicking logs the user out.
+credentials.logout = ログアウト
+
+// Logout confirmation flash after the token is cleared.
+credentials.loggedOut = ログアウトしました
+
+// Bookmarklet step 1 heading.
+credentials.step1 = このボタンをブックマークバーにドラッグしてください(最初の一回だけ):
+
+// Bookmarklet itself (the text inside the draggable pill).
+credentials.bookmarklet = Digen でログイン ★
+
+// Bookmarklet tooltip.
+credentials.bookmarkletTitle = ブックマークバーへドラッグしてください
+
+// Bookmarklet step 2 instructions.
+credentials.step2 = Edge で digen.ai を開き(ログイン状態のまま)、ブックマークをクリックしてください。数秒以内にこのページが更新されます — 貼り付け操作は不要です。
+
+// Shown while waiting for the bookmarklet to deliver a token.
+credentials.awaitingLogin = ブックマークレットからの応答を待っています...(digen.ai を開いてブックマークをクリックしてください)
+
+// Cancel link inside the awaiting-login hint.
+credentials.awaitingCancel = キャンセル
+
+// Flash shown after a successful login. {user} is the Digen user id.
+credentials.loginOk = ユーザー {user} としてログインしました
+
+// ----------------------------------------------------------------------------
+// Upload hosting panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+uploader.title = アップロードホスティング
+
+// Panel description.
+uploader.description = レンダリング時、元画像はここで選んだホスト経由でアップロードされます。テストではアップロードを行わずホストへの疎通のみ確認します。
+
+// Per-provider "max upload size" suffix.
+uploader.sizeMax = 上限
+
+// Digen provider disabled hint.
+uploader.digenDisabled = Digen(組み込み)は無効です: まず Digen でログインしてください。
+
+// Shown when the selected provider is configured but its host is down.
+uploader.hostDown = ホストが応答していません。
+
+// Reuse link lifetime label (minutes).
+uploader.reuseLabel = リンクの再利用期間(分、0 = 無期限)
+
+// Reuse link lifetime description.
+uploader.reuseHint = status.json に各画像のアップロード日時が記録されます。この期間より古いリンクは次回のレンダリング時に再アップロードされ、新しい URL に置き換わります。
+
+// ----------------------------------------------------------------------------
+// Prompt panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+prompt.title = プロンプト
+
+// Prompt Reload button label; {count} is the number of saved prompts.
+prompt.reloadWithCount = 再読み込み ({count})
+
+// Shown when prompt.json has no entries.
+prompt.empty = prompt.json に項目がありません。下で追加するか、data/prompt.json を編集してから再読み込みを押してください。
+
+// Dropdown option meaning "no saved prompt; type a fresh one".
+prompt.manual = 手動(自分で入力)
+
+// Placeholder for the prompt title box (new prompt).
+prompt.namePlaceholder = 保存名(任意)
+
+// Placeholder for the prompt title box while editing.
+prompt.renamePlaceholder = 名前を変更(任意)
+
+// Placeholder for the prompt body box.
+prompt.textPlaceholder = 希望する見た目を記述してください...
+
+// Placeholder for the prompt body box when a saved prompt is locked in.
+prompt.lockedPlaceholder = 保存済みのプロンプトを使用中です。手動に切り替えるか、編集を押して入力してください。
+
+// Shown when editing a prompt other than the currently selected one.
+prompt.editingAnother = 別のプロンプトを編集中です。保存するか、キャンセルして選択中のプロンプトに戻ってください。
+
+// Flash when saving with empty prompt text.
+prompt.emptyError = プロンプトのテキストを空にはできません
+
+// "Collection (N)" heading; {count} is the number of saved prompts.
+prompt.collectionWithCount = コレクション ({count})
+
+// Primary save button (new prompt).
+prompt.save = 保存
+
+// Primary save button while editing an existing prompt.
+prompt.saveEdit = 編集を保存
+
+// Primary save button while the request is in flight.
+prompt.saving = 保存中...
+
+// Per-row edit action, shown on hover.
+prompt.edit = 編集
+
+// Per-row cancel action, shown while editing that row.
+prompt.cancelEdit = キャンセル
+
+// Per-row delete action, shown on hover.
+prompt.delete = 削除
+
+// ----------------------------------------------------------------------------
+// Prompt パネル
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// Model panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+model.title = モデル
+
+// Model Reload button label; {count} becomes the number of models.
+model.reload = 再読み込み ({count})
+
+// Shown when the periodic Digen model sync fails.
+model.syncFailed = モデルの同期に失敗しました。保存済みの一覧を表示しています
+
+// Shown when no models are loaded.
+model.empty = モデルが読み込まれていません。data/models.json を確認してから再読み込みを押してください。
+
+// "Add a model" collapsible heading.
+model.addHeading = モデルを追加
+
+// Model id input placeholder.
+model.idPlaceholder = モデル ID、例: flux2-klein
+
+// Model label input placeholder.
+model.labelPlaceholder = ラベル(任意)
+
+// Model hint input placeholder.
+model.hintPlaceholder = ヒント(任意)
+
+// Save-model button.
+model.save = models.json に保存
+
+// Output size heading.
+model.sizeTitle = 出力サイズ
+
+// Ratio heading.
+model.ratioTitle = 比率
+
+// "web decides" fallback shown for the auto ratio.
+model.ratioAuto = Web が自動決定
+
+// Size tier "1K" hint.
+model.size1kHint = 合計 1,048,576 ピクセル
+
+// Size tier "2K" hint.
+model.size2kHint = 合計 4,194,304 ピクセル
+
+// Size tier "Source" hint.
+model.sizeSourceHint = 元画像のピクセル数を維持
+
+// Ratio "Auto" label.
+model.ratioAutoLabel = 自動
+
+// Ratio "Auto" side description.
+model.ratioAutoSide = 元画像から Web が自動決定
+
+// Explanation paragraph below the size/ratio pickers.
+model.sizeRatioNote = モデルは data/models.json に保存されています。1K と 2K は合計ピクセル予算です(1K = 1024x1024 = 1,048,576 px)。選んだ比率に合わせて配分され、常にその予算を満たします — 小さい元画像は不足させず拡大されます。自動は Digen の Web 版と同様に各元画像自身の比率に従い、それ以外の比率を選ぶとバッチ内のすべての画像に適用されます。縦横ともに 8 の倍数に丸められます。
+
+// "Advanced API fields" collapsible heading.
+model.advancedHeading = 詳細な API 項目
+
+// Advanced field labels.
+model.strengthLabel = strength
+model.loraLabel = lora_id
+model.loraPlaceholder = 空
+model.pollLabel = ポーリング間隔 (ms)
+model.timeoutLabel = タイムアウト (秒)
+
+// Flash shown after a model is saved. {id} is the model id.
+model.saved = モデル "{id}" を保存しました
+
+// ----------------------------------------------------------------------------
+// Output folder panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+output.title = 出力フォルダ
+
+// Output folder input placeholder.
+output.placeholder = D:\path\to\output
+
+// Output folder description.
+output.description = 完成したレンダリングは自動的にここに保存され、name_model_001.jpg という名前が付きます。
+
+// Upscale folder label and placeholder.
+output.upscaleTitle = アップスケールフォルダ
+output.upscalePlaceholder = 空欄なら出力フォルダ + /upscaled を使用
+
+// Upscale folder description.
+output.upscaleDescription = アップスケールした元画像は完成品とは別にここへ保存されます。空欄なら <出力フォルダ>/upscaled を使用します。これらのファイルは自動削除されません。
+
+// "Save current folder to list" button.
+output.saveCurrent = 現在のフォルダをリストに保存
+
+// "Saved destinations" heading.
+output.savedHeading = 保存済みの保存先
+
+// Remove-from-list button tooltip.
+output.removeTitle = リストから削除
+
+// Flash after saving a destination.
+output.saved = 出力フォルダをリストに保存しました
+
+// Generic network failure fallback in the output panel.
+output.requestFailed = リクエストに失敗しました
+
+output.creditHistoryTitle = クレジット使用履歴
+output.creditHistoryReload = 使用履歴を再読込
+output.creditHistoryNoToken = クレジット使用履歴を表示するには Digen でログインしてください
+output.creditHistoryEmpty = クレジット使用履歴はありません
+
+// ----------------------------------------------------------------------------
+// Sources panel (single / batch / folder modes)
+// ----------------------------------------------------------------------------
+
+// Mode button: single image.
+sources.modeSingle = 単一
+sources.modeSingleHint = 1 枚の画像
+
+// Mode button: batch of images.
+sources.modeMulti = 複数画像(バッチ)
+sources.modeMultiHint = ファイルを選択
+
+// Mode button: batch folder.
+sources.modeFolder = フォルダ(バッチ)
+sources.modeFolderHint = フォルダをマウント
+
+// "N selected" counter label.
+sources.selected = 選択中
+
+// Text-to-image toggle label.
+sources.textToImage = テキストから画像生成
+
+// Text-to-image toggle tooltip.
+sources.textToImageTitle = 元画像なしでプロンプトのみからレンダリングします
+
+# Upscale factor radio: label, "normal" option, and tooltip.
+sources.upscaleLabel = アップスケール
+sources.upscaleNormal = 通常
+sources.upscaleTitle = レンダリング前に Digen で元画像をアップスケールします（2x / 4x）。テキストから画像生成では無効です。
+
+// Batch size label next to the number input.
+sources.batchLabel = バッチ
+
+// Batch size tooltip.
+sources.batchTitle = 1 回の送信で Digen が生成する画像数(画像からレンダリングする場合は画像ごと)
+
+// Cancel render button.
+sources.cancelRender = キャンセル
+
+// Primary render button (text-to-image mode: no count).
+sources.render = レンダリング
+
+// Primary render button, img2img mode. {count} becomes the selected image count.
+sources.renderWithCount = {count} 件をレンダリング
+
+// Block reason: no Digen token.
+sources.blockNoToken = レンダリングを有効にするには Digen トークンを追加してください
+
+// Block reason: prompt is empty.
+sources.blockNoPrompt = 保存済みのプロンプトを選ぶか、手動で入力してください
+
+// Block reason: single mode, no image selected.
+sources.blockNoImage = レンダリングする画像を 1 枚選んでください
+
+// Block reason: batch mode, nothing selected.
+sources.blockNoSelection = 少なくとも 1 枚選択してください
+
+// Single mode dropzone text.
+sources.dropSingle = クリックまたは画像を 1 枚ドロップ
+
+// Multi mode dropzone text.
+sources.dropMulti = クリックまたは画像をドロップ
+
+// Dropzone supported formats line.
+sources.dropFormats = jpg, png, webp, gif, bmp, tiff
+
+// Folder path input placeholder.
+sources.folderPlaceholder = フォルダパスを貼り付けてから「マウント」を押してください
+
+// Folder "Mount" button (idle).
+sources.mount = マウント
+
+// Folder "Mount" button (while scanning).
+sources.mounting = マウント中...
+
+// Folder "Select folder..." button (idle).
+sources.selectFolder = フォルダを選択...
+
+// Folder "Select folder..." button (while the dialog is open).
+sources.selectingFolder = 待機中...
+
+// Folder "Browse tree" button.
+sources.browseTree = ツリーを参照
+
+// Flash after the native folder picker closes without a pick.
+sources.pickerCancelled = フォルダ選択ダイアログが選択なしで閉じられました
+
+// Flash when the native folder picker fails to open.
+sources.pickerFailed = フォルダ選択ダイアログを開けませんでした
+
+// Flash when the pasted path is empty.
+sources.pasteEmpty = フォルダパスを貼り付けるか、フォルダを選択を使用してください
+
+// Folder mounted summary: {count} images in {ms}ms.
+sources.mounted = マウント完了
+sources.mountedImagesIn = 枚の画像、所要時間
+
+// "status.json" ledger heading.
+sources.statusFile = status.json
+
+// status.json ledger: written / could not write.
+sources.statusWritten = 書き込み済み
+sources.statusNotWritten = 書き込みできませんでした
+
+// status.json ledger: "of" between uploaded and total counts.
+sources.statusOf = /
+
+// status.json ledger: uploaded label.
+sources.statusUploaded = アップロード済み
+
+// Thumbnail grid: select all / select none / invert.
+sources.selectAll = すべて選択
+sources.selectNone = すべて解除
+sources.invert = 選択を反転
+
+// Thumbnail grid: render-size label prefix.
+sources.renderSize = レンダリング
+
+// Thumbnail grid: remove-image action tooltip (batch mode).
+sources.removeImage = バッチから削除
+
+// Thumbnail grid: no images line.
+sources.emptyPicked = まだ画像が選ばれていません
+sources.emptyFolder = このフォルダに画像がありません
+
+// Thumbnail grid: scan feedback text.
+sources.scanning = フォルダをスキャンし、画像のヘッダーを読み込んでいます...
+
+// Browse-tree modal: title.
+sources.browseTitle = フォルダをマウント
+
+// Browse-tree modal: "up one level" row.
+sources.browseUp = .. 1 つ上の階層へ
+
+// Browse-tree modal: no subfolders.
+sources.browseEmpty = サブフォルダがありません。
+
+// Browse-tree modal: confirm button.
+sources.browseConfirm = このフォルダをスキャン
+
+// Browse-tree modal: cancel button.
+sources.browseCancel = 閉じる
+
+// Per-thumbnail batch-size tooltip. {name} is the file name.
+sources.batchSizeTitle = {name} のバッチサイズ — この画像 1 枚から生成される画像数
+
+// Dropzone flash when a scanFolder call fails.
+sources.scanFailed = そのフォルダを読み込めませんでした
+
+// ----------------------------------------------------------------------------
+// Queue panel
+// ----------------------------------------------------------------------------
+
+// Panel heading.
+queue.title = キュー
+
+// Queue filter labels.
+queue.filterAll = すべて
+queue.filterActive = 実行中
+queue.filterDone = 完了
+queue.filterFailed = 失敗
+queue.filterCancelled = キャンセル済み
+
+// Queue comparison checkbox: open finished images as a before/after slider.
+queue.comparison = 比較
+queue.comparisonTitle = 完了画像をクリックすると、元画像とレンダリング結果をドラッグできるビフォー/アフター表示で開きます
+
+// Queue Reload button label.
+queue.reload = 状態を再読み込み
+
+// Queue counter labels.
+queue.done = 完了
+queue.active = 実行中
+queue.failed = 失敗
+queue.pending = 待機中
+
+// "Cancel all" button.
+queue.cancelAll = すべてキャンセル
+
+// "Retry N" button.
+queue.retry = {count} 件を再試行
+
+// "Clear finished" button.
+queue.clearFinished = 完了分をクリア
+
+// Empty-queue line, shown when there are jobs but none match this filter.
+queue.emptyFiltered = この表示には何もありません
+
+// Empty-queue line, shown when nothing has been rendered yet.
+queue.empty = まだレンダリングがありません
+
+// Empty-queue hint.
+queue.emptyHint = 画像を選び、プロンプトを設定してからレンダリングを押してください。
+
+// ----------------------------------------------------------------------------
+// Job card
+// ----------------------------------------------------------------------------
+
+// Job status labels.
+job.statusPending = 待機中
+job.statusUploading = アップロード中
+job.statusUpscaling = アップスケール中
+job.statusSubmitting = 送信中
+job.statusRendering = レンダリング中
+job.statusDownloading = 保存中
+job.statusDone = 完了
+job.statusFailed = 失敗
+job.statusCancelled = キャンセル済み
+
+// Job card: "poll N" badge while rendering.
+job.poll = ポーリング
+
+// Job card: note shown when the upscale step failed but the render continued.
+job.upscaleFailed = アップスケール失敗 — 元画像をレンダリングしました
+job.upscaleFailedTitle = Digen のアップスケール処理に失敗したため、元の画像をレンダリングしました
+
+// Job card: fullscreen button.
+job.fullscreen = [全画面表示]
+
+// Job card: review-fullscreen tooltip. {name} is the image label.
+job.fullscreenTitle = この画像を全画面で確認
+
+// Job card: "saved N images" line.
+job.savedImages = {count} 枚の画像を保存しました
+
+// Job card: cancel button.
+job.cancel = キャンセル
+
+// Job card: cancel button tooltip.
+job.cancelTitle = このレンダリングを停止
+
+// Job card: retry button.
+job.retry = 再試行
+
+// Job card: review thumbnail tooltip. {name} is the image label.
+job.thumbTitle = {name} を全画面表示
+
+// Before/after comparison labels.
+compare.before = ビフォー
+compare.after = アフター
+compare.hint = マウスを左右に動かして比較できます
+
+// ----------------------------------------------------------------------------
+// App update
+// ----------------------------------------------------------------------------
+
+// Green header button, shown when a newer version is on GitHub.
+update.available = アップデートあり · v{version}
+
+// Update button tooltip.
+update.title = 新しいバージョンをダウンロードしてアプリを再起動します
+
+// Full-screen message while the update runs.
+update.installing = v{version} に更新しています...
+
+// Second line of that message.
+update.installingHint = アプリは自動で再起動します。黒いウィンドウは閉じないでください。準備ができるとこのページが再読み込みされます。
+
+// Shown when the update could not be installed.
+update.failed = アップデートできませんでした。アプリは変更されていません。
+
+// Shown when the app did not come back after an update.
+update.timeout = アプリが再起動しませんでした。黒いウィンドウを閉じて、Digen Render をもう一度起動してください。
