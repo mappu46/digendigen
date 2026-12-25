@@ -1,5 +1,3 @@
-# Digen Render
-
 A local batch-rendering studio for the Digen AI `text_to_image` endpoint. Images are
 staged, uploaded to a host you pick, rendered two at a time, and saved to a folder you choose.
 
